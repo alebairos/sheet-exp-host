@@ -101,15 +101,17 @@ Product checks: not recorded yet.
 
 Outcome report: none yet.
 
+- Held: `wi-a-v1-cell-edit-1`: wi-a-v1-cell-edit-1: waits for your merge of https://github.com/alebairos/sheet-exp-a/pull/33 (a merge commit; `cooknship automerge on` lets the host merge them)
+
 Landing pull request: [exp-a #33](https://github.com/alebairos/sheet-exp-a/pull/33)
 
 ## 7. The decision
 
-Nothing waits on you.
+**Held landing `wi-a-v1-cell-edit-1`**: wi-a-v1-cell-edit-1: waits for your merge of https://github.com/alebairos/sheet-exp-a/pull/33 (a merge commit; `cooknship automerge on` lets the host merge them)
 
 ## 8. Metrics
 
-- Lead time: 11 h 36 min so far
+- Lead time: 13 d 10 h so far
 - Loops: 1 (D5 review 1)
 - Waste: 18 min
 - Size: nothing landed yet
