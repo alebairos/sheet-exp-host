@@ -111,7 +111,7 @@ Landing pull request: [exp-a #33](https://github.com/alebairos/sheet-exp-a/pull/
 
 ## 8. Metrics
 
-- Lead time: 13 d 10 h so far
+- Lead time: 14 d 2 h so far
 - Loops: 1 (D5 review 1)
 - Waste: 18 min
 - Size: nothing landed yet
