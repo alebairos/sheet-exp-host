@@ -92,7 +92,7 @@ Nothing waits on you.
 
 ## 8. Metrics
 
-- Lead time: 14 d 2 h so far
+- Lead time: 14 d 10 h so far
 - Loops: 0
 - Waste: 0 min
 - Size: nothing landed yet

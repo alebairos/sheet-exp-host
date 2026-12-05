@@ -42,7 +42,7 @@ Learned from RECORD.md and the overlapping pages: G1/S12 had been carried as 'by
 
 The grid's in-cell editor opens with the cell as typed (the formula, '007) and only commits text the user changed, through the controller, and a click on the selected cell no longer redraws, so F2 and double-click edit formulas instead of destroying them.
 
-Status: landing (`9d4e5cc1936d`)
+Status: landed (`9d4e5cc1936d`)
 
 **The passing review noted:** > Pass (attempt 2). The attempt-1 finding is fixed: web/grid/grid.js:88-97 typedInput reads a leading apostrophe as the bar does (formula_bar.js:62), edit() uses it (:109), and the page's onEdit sends apostrophe text through putTyped(typedInput(text)) (web/io/index.html:91-95), so the editor's opening text and the commit follow one rule. putTyped is the bar's old onCommit body, moved out unchanged (:72-83).
 > 
@@ -76,8 +76,8 @@ Status: accepted · depends on `wi-a-v1-cell-edit-1`
 
 | Result | Bullet | Text | Landed checks |
 | --- | --- | --- | --- |
-| not yet | b1 | F2 or double-click on a formula cell opens the editor with the formula as typed; editing it and pressing Enter stores the edited formula and the grid shows its new value | no landed check |
-| not yet | b2 | opening the editor on any cell (formula, error, text such as '007, number) and pressing Enter or Escape without typing leaves the cell's content and value unchanged | no landed check |
+| not yet | b1 | F2 or double-click on a formula cell opens the editor with the formula as typed; editing it and pressing Enter stores the edited formula and the grid shows its new value | `tests/e2e/ui/checks/a_v1_ce_b1_formula.sh` — |
+| not yet | b2 | opening the editor on any cell (formula, error, text such as '007, number) and pressing Enter or Escape without typing leaves the cell's content and value unchanged | `tests/e2e/ui/checks/a_v1_ce_b2_unchanged.sh` — |
 | not yet | b3 | an ordinary user can, through the shipped page, edit an existing formula in its cell end to end (type, fix, see result) without using the formula bar | no landed check |
 
 ## 5. Out of scope and risks
@@ -101,17 +101,28 @@ Product checks: not recorded yet.
 
 Outcome report: none yet.
 
-- Held: `wi-a-v1-cell-edit-1`: wi-a-v1-cell-edit-1: waits for your merge of https://github.com/alebairos/sheet-exp-a/pull/33 (a merge commit; `cooknship automerge on` lets the host merge them)
+Files landed by `wi-a-v1-cell-edit-1`:
+
+- `tests/e2e/ui/checks/a_v1_ce_page.mjs` +82 −0 (plan check)
+- `web/io/index.html` +29 −23
+- `tests/e2e/ui/checks/a_v1_ce_suite.sh` +39 −0 (plan check)
+- `tests/e2e/ui/checks/a_v1_ce_probe.py` +38 −0 (plan check)
+- `web/grid/grid.js` +30 −6
+- `tests/e2e/ui/checks/a_v1_ce_b1.mjs` +32 −0 (plan check)
+- `tests/e2e/ui/checks/a_v1_ce_b2.mjs` +26 −0 (plan check)
+- `tests/e2e/ui/checks/a_v1_ce_b1_formula.sh` +13 −0 (plan check)
+- `tests/e2e/ui/checks/a_v1_ce_b2_unchanged.sh` +11 −0 (plan check)
+- `tests/e2e/ui/checks/a_v1_ce_calc.json` +1 −0 (plan check)
 
 Landing pull request: [exp-a #33](https://github.com/alebairos/sheet-exp-a/pull/33)
 
 ## 7. The decision
 
-**Held landing `wi-a-v1-cell-edit-1`**: wi-a-v1-cell-edit-1: waits for your merge of https://github.com/alebairos/sheet-exp-a/pull/33 (a merge commit; `cooknship automerge on` lets the host merge them)
+Nothing waits on you.
 
 ## 8. Metrics
 
-- Lead time: 14 d 2 h so far
+- Lead time: 14 d 10 h so far
 - Loops: 1 (D5 review 1)
 - Waste: 18 min
-- Size: nothing landed yet
+- Size: 88 lines (+59 −29, 2 files, ≤400; tests 0 lines); plan check files laid over by land, not in the size: +242 −0, 8 files
